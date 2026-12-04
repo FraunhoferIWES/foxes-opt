@@ -248,6 +248,6 @@
 
 ## v0.9.3
 
-
+- Support for foxes v1.10.1
 
 **Full Changelog**: [https://github.com/FraunhoferIWES/foxes-opt/compare/v0.9.1...v0.9.3](https://github.com/FraunhoferIWES/foxes-opt/compare/v0.9.1...v0.9.3)

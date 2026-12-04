@@ -69,8 +69,8 @@ class OptOutput(Output):
         algo: Algorithm,
         n_chunks_states: int,
         n_chunks_targets: int,
-        output_results: Dict,
-    ) -> None:
+        collected_results: Dict[str, Any],
+    ) -> Dict[str, Any]:
         """Collect and optionally write optimization results on the parent.
 
         Parameters
@@ -81,9 +81,18 @@ class OptOutput(Output):
             Number of state chunks, unused by optimization results.
         n_chunks_targets
             Number of target chunks, unused by optimization results.
+        collected_results
+            Run-owned collected results, unused by optimization results.
+
+        Returns
+        -------
         output_results
-            Shared mapping receiving the dataset under this output's name.
+            The optimization dataset under this output's result name.
         """
-        output_results[self.name] = self.get_dataset()
+        output_results = Dict(
+            {self.get_result_key(self.name): self.get_dataset()},
+            _name="output_results",
+        )
         if self.to_file is not None:
             self.write_nc(self.to_file, **self.write_pars)
+        return output_results
