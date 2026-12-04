@@ -33,7 +33,7 @@ classifiers = [
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "foxes>=1.10.0",
+    "foxes>=1.10.1",
     "iwopy>=1.0.0",
     "pymoo>=0.6",
     "xarray>=2023.9",
