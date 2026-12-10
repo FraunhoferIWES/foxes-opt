@@ -60,12 +60,15 @@ development. The editable FOXES and iwopy installs are intentional; mandatory
 dependency resolution. CI owns its isolated environment separately and may
 synchronize it in workflow jobs.
 
-The runtime requires FOXES >=1.10.0 and iwopy >=1.0.0. FOXES 1.10 retains the
-corrected tqdm security floor and supplies constructor-defined output models
-under `foxes.models.outputs`, executed through `algo.calc_outputs`. Optimization
-problems request `farm_results_all` by default so optimized quantities such as
-`FV.YAWM` remain available. Pipeline calculations explicitly collect capacity,
-efficiency and annual-yield metrics before aggregating their tables.
+The runtime requires FOXES >=1.10.3 and iwopy >=1.0.0. FOXES 1.10.3 fixes
+the Downwind rotor refresh crash in `PopulationStates` during vectorized wake
+steering. Use the repeated population and YAML tests to verify newer FOXES
+releases. FOXES retains the corrected tqdm security floor and supplies
+constructor-defined output models under `foxes.models.outputs`, executed
+through `algo.calc_outputs`. Optimization problems request `farm_results_all`
+by default so optimized quantities such as `FV.YAWM` remain available.
+Pipeline calculations explicitly collect capacity, efficiency and annual-yield
+metrics before aggregating their tables.
 Wake-growth model-book names use `k1_<value>` or `ambk1_<value>` for TI
 multipliers, not the removed `ka` names. See
 [ADR-0009](adr/0009-foxes-1-10-output-contract.md).

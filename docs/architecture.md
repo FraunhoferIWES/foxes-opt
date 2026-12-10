@@ -114,7 +114,9 @@ If evaluation begins without an active FOXES engine, the problem opens a default
 engine for that calculation. Callers that need a specific backend or lifecycle
 should provide an explicit engine context.
 
-FOXES >=1.10.0 owns constructor-defined outputs in `foxes.models.outputs`.
+FOXES owns constructor-defined outputs in `foxes.models.outputs`. The runtime
+requires FOXES >=1.10.3 for its Downwind rotor refresh fix when using
+`PopulationStates` for vectorized wake steering.
 `FarmOptProblem` explicitly requests `outputs="farm_results_all"` by default;
 FOXES's ordinary default collector omits some optimized fields such as
 `FV.YAWM`. Caller-provided calculation output selectors remain explicit
@@ -363,7 +365,7 @@ forward-only by default under
 	contracts are removed rather than kept behind compatibility shims; a bounded
 	legacy exception requires explicit authorization and a recorded removal
 	condition. See [ADR-0001](adr/0001-forward-only-development.md).
-- FOXES >=1.10.0 supplies the corrected tqdm runtime security floor, excluding
+- The FOXES dependency retains the corrected tqdm runtime security floor for
 	[GHSA-g7vv-2v7x-gj9p](https://github.com/advisories/GHSA-g7vv-2v7x-gj9p).
 - FOXES 1.10 constructor-defined output models replace the removed output
 	package and result evaluator; maintained callers use `calc_outputs` and

@@ -1,7 +1,7 @@
 # Installation
 
 FOXES Optimization supports Python 3.10 through 3.14.
-It requires FOXES >=1.10.0 and iwopy >=1.0.0.
+It requires FOXES >=1.10.3 and iwopy >=1.0.0.
 
 ## pip
 

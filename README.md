@@ -26,7 +26,8 @@ local or distributed calculations.
 
 ## Requirements
 
-Requires Python 3.10 through 3.14.
+Requires Python 3.10 through 3.14, FOXES 1.10.3 or newer, and iwopy 1.0.0
+or newer.
 
 ## Installation
 

@@ -30,7 +30,8 @@ local or distributed calculations.
     "conda-forge", "https://anaconda.org/conda-forge/foxes-opt"
     "License", "`MIT <https://github.com/FraunhoferIWES/foxes-opt/blob/main/LICENSE>`_"
 
-Requires Python 3.10 through 3.14.
+Requires Python 3.10 through 3.14. See :doc:`installation` for supported
+dependency versions.
 
 Please report issues in the
 `issue tracker <https://github.com/FraunhoferIWES/foxes-opt/issues>`_.

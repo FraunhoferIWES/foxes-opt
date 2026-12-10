@@ -254,5 +254,7 @@
 
 ## v0.9.4
 
+- Require FOXES 1.10.3 or newer, which fixes a Downwind rotor refresh crash
+  during vectorized wake steering.
 
-**Full Changelog**: [https://github.com/FraunhoferIWES/foxes-opt/compare/v0.9.3...v0.9.3](https://github.com/FraunhoferIWES/foxes-opt/compare/v0.9.3...v0.9.4)
+**Full Changelog**: [https://github.com/FraunhoferIWES/foxes-opt/compare/v0.9.3...v0.9.4](https://github.com/FraunhoferIWES/foxes-opt/compare/v0.9.3...v0.9.4)

@@ -40,6 +40,9 @@ Require FOXES >=1.10.0 and consume its current APIs directly, following
 
 ## Compatibility And Migration
 
+See the [runtime contract](../architecture.md#optimization-lifecycle) for the
+current minimum FOXES patch release.
+
 All maintained examples, notebooks and YAML configurations move to this contract
 in the same change. There are no import aliases, legacy method dispatchers or
 arbitrary signature-injection paths. Python runtime support, optimization
