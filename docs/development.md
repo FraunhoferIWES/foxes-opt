@@ -100,6 +100,12 @@ Put a new dependency in the narrowest justified set. An import required by base
 tool belongs in its corresponding extra. `uv.lock` is currently ignored and is
 not a repository source of dependency versions.
 
+The v0.9.4 review raised the setuptools floor to 84.1.0 for builds and the
+`doc` extra ([GHSA-xmj3-9gf7-h52w](https://github.com/advisories/GHSA-xmj3-9gf7-h52w)).
+The `doc` extra requires `lxml_html_clean` 0.4.7 or newer
+([GHSA-5gvf-7wqf-r4cv](https://github.com/advisories/GHSA-5gvf-7wqf-r4cv),
+[GHSA-vfhw-gfwp-vxfj](https://github.com/advisories/GHSA-vfhw-gfwp-vxfj)).
+
 ## Finding The Owning Code
 
 Start from the smallest behavior owner, then inspect one abstraction boundary
@@ -391,7 +397,47 @@ execution failures do. Local verification cannot prove hosted runner or trusted
 publisher settings; these remain repository/environment configuration owned by
 the maintainers. See [ADR-0011](adr/0011-production-documentation-and-ci.md).
 
-## Release-Sensitive Changes
+## Before-Release Review
+
+Review the version in `pyproject.toml` against the last released tag on
+`main`. Verify release notes against the source, tests, and dependency
+contracts, not just earlier changelog entries. A pre-release review prepares
+and verifies the release; it does not create tags, push, or publish.
+
+1. Check direct build, runtime, and optional requirements against public
+	[OSV advisories](https://osv.dev/). Check every admitted stable, non-yanked
+	version on PyPI, not just the resolved versions. Report affected ranges and
+	block the release if fixes cannot be applied without changing supported Python
+	versions or if the audit cannot be completed.
+2. With the dependency floors finalized and a current developer-prepared
+	`uv.lock`, regenerate the dependency snapshot from the repository root:
+	`uv export --locked --no-hashes --all-extras --format requirements-txt -o pkg_info.txt`.
+	If the lockfile is stale or missing, ask the developer to refresh it using
+	the [environment setup guidance](#developer-owned-environment-setup). Do not
+	re-resolve dependencies or export a stale lockfile.
+3. Update the final `CHANGELOG.md` section under the exact `## v<version>`
+	heading. Group changes under top-level list items ending in a colon. Put
+	fixes in a dedicated `- Bug fixes:` category and describe what failed and
+	what now works, without presenting fixes as features. Keep the comparison
+	link consistent with the [documentation rules](#documentation).
+4. Review the maintained source, public docstrings, every `docs/source/` page,
+	and the architecture, naming, and decision records for accuracy. Replace
+	outdated landing-page highlights with at most three current `versionadded`
+	or `versionchanged` entries for major features, important user-facing changes,
+	or public API changes. Omit them when there is nothing at that level to
+	highlight. Build the documentation with notebook execution enabled and check
+	references and links separately.
+5. Smoke-test public imports and `foxes_opt_yaml --help`. Run focused checks
+	for the changed workflows, the full `tests` suite, notebook execution, and
+	repository-wide pre-commit. Confirm tracked notebooks have no saved outputs,
+	execution counts, or widget state. Do not edit verification tests just to
+	pass release checks. Verify that the source distribution and wheel build and
+	their metadata matches the project version and dependency floors. Use the
+	prepared local environment (`uv run --no-sync`) and the existing CI matrix
+	for supported Python versions. Report missing tools, untested versions, and
+	any other blockers rather than marking those checks as passed.
+
+### Release-Sensitive Changes
 
 `pyproject.toml` is the package-version source and Sphinx reads it directly.
 Release tags use `v<version>`; publish CI requires the tag and project version to

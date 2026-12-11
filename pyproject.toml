@@ -1,7 +1,7 @@
 # pyproject.toml file specified at the root of the directory
 
 [build-system]
-requires = ["setuptools>=84.0.0"]
+requires = ["setuptools>=84.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -43,7 +43,7 @@ dependencies = [
 
 [project.optional-dependencies]
 doc = [
-    "setuptools>=84.0.0",
+    "setuptools>=84.1.0",
     "sphinx>=5.0",
     "sphinx-autoapi>=3.0",
     "sphinx-immaterial>=0.10",
@@ -51,7 +51,7 @@ doc = [
     "tomli>=2.0; python_version < '3.11'",
     "ipykernel>=6.0.2",
     "ipywidgets>=8.0",
-    "lxml_html_clean>=0.4.5",
+    "lxml_html_clean>=0.4.7",
 ]
 test = [
     "pytest>=9.0.3",

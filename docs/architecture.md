@@ -423,6 +423,9 @@ forward-only by default under
 	deployment explicitly enables automatic notebook execution and fails on
 	execution errors, while Sphinx warnings remain visible and non-fatal.
 	See [ADR-0011](adr/0011-production-documentation-and-ci.md).
+- The local [before-release review](development.md#before-release-review)
+	checks dependency floors, the dependency snapshot, release notes, and
+	validation separately from tagging and publication.
 
 ## ADR Triggers
 

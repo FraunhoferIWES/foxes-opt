@@ -213,6 +213,12 @@ Notebook execution also passes when notebooks change. A Sphinx build is not part
 of default closure. Do not report completion with a knowingly stale record or
 defer one of the required closure steps to a follow-up change.
 
+## Before-Release Rules
+
+Follow the [before-release review](docs/development.md#before-release-review)
+for the dependency audit and snapshot, changelog, documentation, and validation.
+Pre-release review does not authorize creating tags, pushing, or publishing.
+
 ## Completion Report
 
 When reporting an implementation, state:

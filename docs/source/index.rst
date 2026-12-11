@@ -1,7 +1,5 @@
-.. versionchanged:: 0.9.2
-    Compatibility with *FOXES* version 1.10.0 and *iwopy* version 1.0.0.
-    Outputs are configured through constructors and executed with
-    ``calc_outputs``.
+.. versionchanged:: 0.9.4
+    FOXES Optimization now requires FOXES v1.10.3 or newer.
 
 Welcome to FOXES Optimization
 =============================
