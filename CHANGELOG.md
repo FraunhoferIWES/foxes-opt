@@ -262,3 +262,8 @@
   - Downwind refreshes rotor inflow without crashing during vectorized wake steering.
 
 **Development changes**: [v0.9.3...v0.9.4](https://github.com/FraunhoferIWES/foxes-opt/compare/v0.9.3...v0.9.4)
+
+## v0.9.5
+
+
+**Development changes**: [v0.9.4...v0.9.5](https://github.com/FraunhoferIWES/foxes-opt/compare/v0.9.4...v0.9.5)

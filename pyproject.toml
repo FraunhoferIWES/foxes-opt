@@ -6,12 +6,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "foxes-opt"
-version = "0.9.4"
+version = "0.9.5"
 authors = [
   {name = "Jonas Schulte"},
+  {name = "Lukas Vollmer"},
 ]
 maintainers = [
-  {name = "Jonas Schulte"}
+  {name = "Jonas Schulte"},
+  {name = "Lukas Vollmer"},
 ]
 description = "Wind farm optimization for the FOXES package"
 readme = "README.md"
